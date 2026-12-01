@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+{% block title %}Contact | Malchetra Group{% endblock %}
+{% block meta_description %}Get in touch with Malchetra Group for business enquiries, partnerships, collaborations or careers.{% endblock %}
+{% block og_title %}Contact | Malchetra Group{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">Contact</p>
+        <h1 class="h-display">Let&rsquo;s start a <span class="accent">conversation.</span></h1>
+        <p class="lead">Tell us what you have in mind and we&rsquo;ll make sure your message reaches the right team.</p>
+    </div>
+</section>
+
+<section class="section section--tight-top" aria-label="Contact">
+    <div class="container contact">
+        <aside class="contact__aside">
+            <div class="contact__block">
+                <h2 class="eyebrow">How can we help?</h2>
+                <ul class="contact__types">
+                    <li><strong>Business enquiries</strong><span>Working with one of our companies.</span></li>
+                    <li><strong>Partnerships</strong><span>Building something together.</span></li>
+                    <li><strong>Collaborations</strong><span>Projects, ideas and joint work.</span></li>
+                    <li><strong>Careers</strong><span>Joining the group or a company within it.</span></li>
+                    <li><strong>General</strong><span>Anything else.</span></li>
+                </ul>
+            </div>
+            <div class="contact__block contact__block--direct">
+                <h2 class="eyebrow">Direct</h2>
+                <ul class="contact__details">
+                    <li>{% if contact.email %}<a href="mailto:{{ contact.email }}">{{ contact.email }}</a>{% else %}<span class="placeholder">Email address to be added</span>{% endif %}</li>
+                    <li>{% if contact.phone %}<a href="tel:{{ contact.phone|cut:' ' }}">{{ contact.phone }}</a>{% else %}<span class="placeholder">Phone number to be added</span>{% endif %}</li>
+                    <li>{% if contact.address %}{{ contact.address }}{% else %}<span class="placeholder">Office address to be added</span>{% endif %}</li>
+                </ul>
+            </div>
+        </aside>
+
+        <div class="contact__form-wrap">
+            <div class="contact__form-heading">
+                <p class="eyebrow">Send us a message</p>
+                <p>Share a few details and we&rsquo;ll be in touch.</p>
+            </div>
+            {% if messages %}
+                <div class="messages" aria-live="polite">
+                    {% for message in messages %}
+                        <p class="message message--{{ message.level_tag }}" role="{% if message.level_tag == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <form class="form" method="post" action="{% url 'contact' %}" novalidate data-contact-form>
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="message message--error" role="alert">{{ form.non_field_errors }}</div>
+                {% endif %}
+
+                <div class="field{% if form.name.errors %} field--error{% endif %}">
+                    <label for="{{ form.name.id_for_label }}">{{ form.name.label }} <span aria-hidden="true">*</span></label>
+                    {{ form.name }}
+                    {% for error in form.name.errors %}<p class="field__error" role="alert">{{ error }}</p>{% endfor %}
+                </div>
+
+                <div class="field{% if form.email.errors %} field--error{% endif %}">
+                    <label for="{{ form.email.id_for_label }}">{{ form.email.label }} <span aria-hidden="true">*</span></label>
+                    {{ form.email }}
+                    {% for error in form.email.errors %}<p class="field__error" role="alert">{{ error }}</p>{% endfor %}
+                </div>
+
+                <div class="field-row">
+                    <div class="field{% if form.enquiry_type.errors %} field--error{% endif %}">
+                        <label for="{{ form.enquiry_type.id_for_label }}">{{ form.enquiry_type.label }} <span aria-hidden="true">*</span></label>
+                        {{ form.enquiry_type }}
+                        {% for error in form.enquiry_type.errors %}<p class="field__error" role="alert">{{ error }}</p>{% endfor %}
+                    </div>
+                    <div class="field{% if form.subject.errors %} field--error{% endif %}">
+                        <label for="{{ form.subject.id_for_label }}">{{ form.subject.label }} <span aria-hidden="true">*</span></label>
+                        {{ form.subject }}
+                        {% for error in form.subject.errors %}<p class="field__error" role="alert">{{ error }}</p>{% endfor %}
+                    </div>
+                </div>
+
+                <div class="field{% if form.message.errors %} field--error{% endif %}">
+                    <label for="{{ form.message.id_for_label }}">{{ form.message.label }} <span aria-hidden="true">*</span></label>
+                    {{ form.message }}
+                    {% for error in form.message.errors %}<p class="field__error" role="alert">{{ error }}</p>{% endfor %}
+                </div>
+
+                <div class="field--hp" aria-hidden="true">
+                    <label for="{{ form.website.id_for_label }}">Leave this field empty</label>
+                    {{ form.website }}
+                </div>
+
+                <button class="btn btn--primary" type="submit" data-submit><span>Send message</span>{% include 'includes/arrow.html' %}</button>
+                <p class="form__note">Fields marked * are required.</p>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,145 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Malchetra Group | Small beginnings. Bigger possibilities.{% endblock %}
+{% block og_title %}Malchetra Group | Small beginnings. Bigger possibilities.{% endblock %}
+
+{% block content %}
+{# 1. HERO #}
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero__art" aria-hidden="true"></div>
+    <div class="container hero__inner">
+        <div class="hero__copy">
+            <p class="eyebrow hero__eyebrow"><span aria-hidden="true"></span>Malchetra Group</p>
+            <h1 class="h-display hero__title" id="hero-title">
+                One group.<br>
+                <span class="accent">Many possibilities.</span>
+            </h1>
+            <div class="hero__lower">
+                <p class="lead hero__lead">We build independent businesses.</p>
+                <div class="hero__actions">
+                    <a class="btn btn--primary" href="#companies"><span>Discover Our Companies</span>{% include 'includes/arrow.html' %}</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# 2. INTRODUCTION #}
+<section class="section solution" id="introduction" aria-labelledby="intro-title">
+    <div class="container">
+        <div class="solution__top" data-scroll-story>
+            <div class="solution__stage">
+                <div class="solution__copy reveal" data-scroll-copy>
+                    <p class="eyebrow">What connects us</p>
+                    <h2 class="h-section" id="intro-title">Independent ventures.<br>Shared purpose.</h2>
+                    <div class="prose">
+                        <p>Malchetra Group is the parent organisation behind a growing set of businesses. We start with a real need, shape an idea around it, and build a company that can stand on its own.</p>
+                        <p>Each venture keeps its own identity, team and direction. What connects them is a shared way of working: thoughtful design, sound technology and patience for growth that lasts.</p>
+                    </div>
+                </div>
+                <div class="solution__visual" data-scroll-visual aria-hidden="true">
+                    <img src="{% static 'images/logo/Malchetra-4.png' %}" alt="" data-story-mark>
+                    <span class="eyebrow">One group. Many possibilities.</span>
+                </div>
+            </div>
+        </div>
+        <ul class="solution__points">
+            <li class="solution__point reveal">
+                <h3>Independent by design</h3>
+                <p>Every company keeps its own identity, team and direction.</p>
+            </li>
+            <li class="solution__point reveal">
+                <h3>Built around real needs</h3>
+                <p>We look for meaningful problems and shape useful ideas around them.</p>
+            </li>
+            <li class="solution__point reveal">
+                <h3>Made to last</h3>
+                <p>Thoughtful foundations and patient growth come before quick wins.</p>
+            </li>
+        </ul>
+    </div>
+</section>
+
+{# 3. COMPANIES #}
+<section class="section section--tight-top" id="companies" aria-labelledby="companies-title">
+    <div class="container">
+        <header class="section-head reveal">
+            <p class="eyebrow">Our companies</p>
+            <h2 class="h-section" id="companies-title">Businesses built around possibilities.</h2>
+        </header>
+
+        <div class="company-list">
+            {% for company in companies %}
+                {% include 'includes/company_row.html' %}
+            {% empty %}
+                <p class="empty-state">Our companies will appear here soon.</p>
+            {% endfor %}
+            {% if companies %}
+            <div class="company-row company-row--next reveal">
+                <div class="company-row__main"><span class="company-row__dot" aria-hidden="true"></span><h3 class="company-row__name">The next one</h3></div>
+                <div class="company-row__info"><p class="company-row__industry">In the making</p></div>
+                <div class="company-row__cta">
+                    <a href="{% url 'contact' %}?type=partnership"><span>Build with us</span>{% include 'includes/arrow.html' %}</a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <p class="section-foot"><a class="link-arrow" href="{% url 'companies' %}"><span>View all companies</span>{% include 'includes/arrow.html' %}</a></p>
+    </div>
+</section>
+
+{# 4. PHILOSOPHY #}
+<section class="section section--stone philosophy" id="philosophy" aria-labelledby="philosophy-title" data-principles-story>
+    <div class="philosophy__sequence">
+        <div class="philosophy__stage">
+            <div class="container">
+                <header class="section-head reveal">
+                    <p class="eyebrow">Our philosophy</p>
+                    <h2 class="h-section" id="philosophy-title">The principles behind<br>every possibility.</h2>
+                </header>
+                <ol class="principles">
+                    <li class="principle reveal"><h3>Innovation</h3><p>We start with a real need, then look for a better way to meet it.</p></li>
+                    <li class="principle reveal"><h3>Entrepreneurship</h3><p>Every venture runs with its own identity, its own team and its own accountability.</p></li>
+                    <li class="principle reveal"><h3>Technology</h3><p>A tool for making things simpler, never an end in itself.</p></li>
+                    <li class="principle reveal"><h3>Customer-centric thinking</h3><p>If it does not make life easier for the people it serves, it is not finished.</p></li>
+                    <li class="principle reveal"><h3>Long-term growth</h3><p>We would rather build slowly and well than quickly and loudly.</p></li>
+                    <li class="principle reveal"><h3>Thoughtful design</h3><p>Clear, considered design helps useful ideas make sense to the people they serve.</p></li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</section>
+
+{# 5. VISION #}
+<section class="section section--stone vision" id="vision" aria-labelledby="vision-title">
+    {% include 'includes/rings.html' with rings_class='vision__rings' %}
+    <div class="container vision__inner">
+        <p class="eyebrow">Our vision</p>
+        <h2 class="vision__statement reveal" id="vision-title">To build a group of independent businesses that are useful, well made and built to last.</h2>
+        <ul class="vision__points">
+            <li class="reveal"><h3>Sustainable by design</h3><p>Businesses that earn their place and grow at a pace they can sustain.</p></li>
+            <li class="reveal"><h3>Open to opportunity</h3><p>We explore new ideas and partnerships where we can contribute something real.</p></li>
+            <li class="reveal"><h3>Meaningful value</h3><p>Success is measured by the difference our companies make for the people they serve.</p></li>
+        </ul>
+    </div>
+</section>
+
+{# 6. CALL TO ACTION #}
+<section class="section" id="start" aria-labelledby="cta-title">
+    <div class="container split">
+        <div class="split__label">
+            <p class="eyebrow">Get in touch</p>
+        </div>
+        <div class="split__body reveal">
+            <h2 class="h-section" id="cta-title">Have an idea?<br>Let&rsquo;s build something meaningful.</h2>
+            <ul class="cta-list">
+                <li><a href="{% url 'contact' %}?type=business"><span>Business enquiries</span>{% include 'includes/arrow.html' %}</a></li>
+                <li><a href="{% url 'contact' %}?type=partnership"><span>Partnerships</span>{% include 'includes/arrow.html' %}</a></li>
+                <li><a href="{% url 'contact' %}?type=collaboration"><span>Collaborations</span>{% include 'includes/arrow.html' %}</a></li>
+                <li><a href="{% url 'contact' %}?type=careers"><span>Careers</span>{% include 'includes/arrow.html' %}</a></li>
+            </ul>
+        </div>
+    </div>
+</section>
+{% endblock %}

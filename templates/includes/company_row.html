@@ -1,0 +1,22 @@
+<article class="company-row reveal" style="--accent: {{ company.accent_color }}; --on-accent: {{ company.on_accent }};">
+    <div class="company-row__main">
+        <span class="company-row__dot" aria-hidden="true"></span>
+        <h3 class="company-row__name">
+            {% include 'includes/company_logo.html' with logo_class='company-row__logo' fallback_class='company-row__wordmark' %}
+        </h3>
+    </div>
+    <div class="company-row__info">
+        <p class="company-row__industry">{{ company.industry }}</p>
+        <p class="company-row__desc">{{ company.short_description }}</p>
+    </div>
+    <div class="company-row__cta">
+        {% if company.website_url %}
+            <a class="stretched-link" href="{{ company.website_url }}" target="_blank" rel="noopener" aria-label="Explore {{ company.name }} (opens in a new tab)">
+                <span>Explore {{ company.name }}</span>
+                {% include 'includes/arrow_external.html' %}
+            </a>
+        {% else %}
+            <span class="company-row__soon">Website coming soon</span>
+        {% endif %}
+    </div>
+</article>

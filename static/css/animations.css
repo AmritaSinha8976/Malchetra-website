@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Motion: subtle and restrained. Everything is disabled for reduced-motion.
+   ========================================================================== */
+
+@keyframes ring-in {
+    from { opacity: 0; transform: scale(0.6); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes dot-pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.35); }
+}
+
+@keyframes about-tower-float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-7px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .rings__ring {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: ring-in 1400ms var(--ease) both;
+        animation-delay: calc(var(--i, 1) * 110ms + 150ms);
+    }
+
+    .rings__dot {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: dot-pulse 5s ease-in-out 1.6s infinite;
+    }
+
+    .page-hero__tower img { animation: about-tower-float 6s ease-in-out infinite; }
+
+    /* Scroll reveal: content stays visible if JavaScript is unavailable */
+    .js .reveal {
+        opacity: 0;
+        transform: translateY(18px);
+        transition: opacity 800ms var(--ease), transform 800ms var(--ease);
+    }
+
+    .js .reveal.is-visible { opacity: 1; transform: none; }
+
+    .hero__eyebrow, .hero__title, .hero__lower {
+        animation: fade-up 900ms var(--ease) both;
+    }
+    .hero__title { animation-delay: 80ms; }
+    .hero__lower { animation-delay: 240ms; }
+
+    .about-methods li:nth-child(2).reveal,
+    .about-principles li:nth-child(2).reveal,
+    .section--about-approach .steps li:nth-child(2).reveal { transition-delay: 100ms; }
+    .about-methods li:nth-child(3).reveal,
+    .about-principles li:nth-child(3).reveal,
+    .section--about-approach .steps li:nth-child(3).reveal { transition-delay: 180ms; }
+    .about-principles li:nth-child(4).reveal,
+    .section--about-approach .steps li:nth-child(4).reveal { transition-delay: 260ms; }
+    .about-principles li:nth-child(5).reveal { transition-delay: 340ms; }
+}
+
+@keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@keyframes loader-breathe {
+    from { transform: scale(0.96); opacity: 0.82; }
+    to   { transform: scale(1); opacity: 1; }
+}
+
+.site-loader img { animation: loader-breathe 1.4s ease-in-out infinite alternate; }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+    }
+}

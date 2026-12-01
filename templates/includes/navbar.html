@@ -1,0 +1,77 @@
+{% with current=request.resolver_match.url_name %}
+<header class="site-header">
+    <div class="site-header__utility">
+        <div class="container site-header__utility-inner">
+            <div class="site-header__contact" aria-label="Contact details">
+                {% if contact.address %}
+                <span class="site-header__utility-item">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+                    {{ contact.address }}
+                </span>
+                {% endif %}
+                {% if contact.phone %}
+                <a class="site-header__utility-item" href="tel:{{ contact.phone|cut:' ' }}">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 16.5v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 10.2 18a19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.8 3.2 2 2 0 0 1 3.8 1h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L7.7 9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 2 2.6Z"/></svg>
+                    {{ contact.phone }}
+                </a>
+                {% endif %}
+                {% if contact.email %}
+                <a class="site-header__utility-item" href="mailto:{{ contact.email }}">
+                    <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                    {{ contact.email }}
+                </a>
+                {% endif %}
+            </div>
+            {% if socials %}
+            <ul class="site-header__socials" aria-label="Social media">
+                {% for social in socials %}
+                    {% if social.url %}
+                    <li><a href="{{ social.url }}" target="_blank" rel="noopener noreferrer">{{ social.label }}</a></li>
+                    {% endif %}
+                {% endfor %}
+            </ul>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="site-header__main">
+      <div class="container site-header__inner">
+        <a class="site-header__brand" href="{% url 'home' %}" aria-label="Malchetra Group, home">
+            {% include 'includes/wordmark.html' %}
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+            <ul class="nav__list">
+                <li><a class="nav__link" href="{% url 'home' %}" {% if current == 'home' %}aria-current="page"{% endif %}>Home</a></li>
+                <li><a class="nav__link" href="{% url 'about' %}" {% if current == 'about' %}aria-current="page"{% endif %}>About</a></li>
+                <li><a class="nav__link" href="{% url 'companies' %}" {% if current == 'companies' %}aria-current="page"{% endif %}>Our Companies</a></li>
+                <li><a class="nav__link" href="{% url 'contact' %}" {% if current == 'contact' %}aria-current="page"{% endif %}>Contact</a></li>
+            </ul>
+        </nav>
+
+        <a class="site-header__cta" href="{% url 'contact' %}">
+            <span>Start a Conversation</span>
+            {% include 'includes/arrow_external.html' %}
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-toggle>
+            <span class="menu-toggle__label" data-menu-label>Menu</span>
+            <span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" data-mobile-menu hidden>
+        <nav class="container mobile-menu__inner" aria-label="Mobile">
+            <ul class="mobile-menu__list">
+                <li><a href="{% url 'home' %}" {% if current == 'home' %}aria-current="page"{% endif %}>Home</a></li>
+                <li><a href="{% url 'about' %}" {% if current == 'about' %}aria-current="page"{% endif %}>About</a></li>
+                <li><a href="{% url 'companies' %}" {% if current == 'companies' %}aria-current="page"{% endif %}>Our Companies</a></li>
+                <li><a href="{% url 'contact' %}" {% if current == 'contact' %}aria-current="page"{% endif %}>Contact</a></li>
+                <li><a href="{% url 'contact' %}?type=business">Start a Conversation {% include 'includes/arrow_external.html' %}</a></li>
+            </ul>
+            <p class="mobile-menu__note">Building independent businesses.</p>
+        </nav>
+    </div>
+</header>
+{% endwith %}

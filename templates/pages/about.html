@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}About | Malchetra Group{% endblock %}
+{% block meta_description %}About Malchetra Group: the parent organisation behind ApnaServo, DudeWebAgency and Jholzo, and how we approach building independent businesses.{% endblock %}
+{% block og_title %}About | Malchetra Group{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--brand">
+    <div class="container page-hero__layout">
+        <div class="page-hero__copy">
+            <p class="eyebrow">About us</p>
+            <h1 class="h-display about-hero__title">One group. <span class="accent">Many ideas.</span></h1>
+            <p class="lead">Behind ApnaServo, DudeWebAgency and Jholzo.</p>
+        </div>
+        <div class="page-hero__motif page-hero__tower" aria-hidden="true">
+            <img src="{% static 'images/logo/tower.png' %}" alt="">
+        </div>
+    </div>
+</section>
+
+<section class="section section--tight-top" aria-labelledby="story-title">
+    <div class="container split">
+        <p class="eyebrow split__label">Our story</p>
+        <div class="split__body reveal">
+            <h2 class="h-section" id="story-title">Built from a simple idea.</h2>
+            <div class="prose">
+                <p>We build useful businesses with clear purpose. ApnaServo, DudeWebAgency and Jholzo each stand independently, supported by the shared experience of Malchetra Group.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section section--tight-top" aria-labelledby="do-title">
+    <div class="container split">
+        <p class="eyebrow split__label">What we do</p>
+        <div class="split__body">
+            <h2 class="h-section reveal" id="do-title">We build, operate and grow businesses.</h2>
+            <ul class="plain-list about-methods">
+                <li class="reveal"><h3>Build</h3><p>Turn well-understood needs into companies with a clear purpose.</p></li>
+                <li class="reveal"><h3>Operate</h3><p>Give each business the structure and support it needs to run well day to day.</p></li>
+                <li class="reveal"><h3>Grow</h3><p>Expand carefully, one dependable step at a time, across existing and new ventures.</p></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section section--dark section--about-purpose" aria-label="Mission and vision">
+    <div class="container duo">
+        <div class="reveal">
+            <p class="eyebrow">Our mission</p>
+            <p class="duo__statement">To build independent, well-run businesses that make everyday life simpler and open up new possibilities.</p>
+        </div>
+        <div class="reveal">
+            <p class="eyebrow">Our vision</p>
+            <p class="duo__statement">A group of companies that are useful, well made and built to last.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="phil-title">
+    <div class="container split">
+        <p class="eyebrow split__label">Our philosophy</p>
+        <div class="split__body">
+            <h2 class="h-section reveal" id="phil-title">Built on ideas. Driven by possibilities.</h2>
+            <ul class="plain-list about-principles">
+                <li class="reveal"><h3>Innovation</h3><p>Start with a real need, then find a better way to meet it.</p></li>
+                <li class="reveal"><h3>Entrepreneurship</h3><p>Independent ventures with their own identity and accountability.</p></li>
+                <li class="reveal"><h3>Technology</h3><p>A tool for simplicity, never an end in itself.</p></li>
+                <li class="reveal"><h3>Customer-centric thinking</h3><p>Measured by how much easier life becomes for the people served.</p></li>
+                <li class="reveal"><h3>Long-term growth</h3><p>Slow and well beats quick and loud.</p></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section section--stone section--about-approach" aria-labelledby="approach-title">
+    <div class="container">
+        <header class="section-head reveal">
+            <p class="eyebrow">Our approach to building businesses</p>
+            <h2 class="h-section" id="approach-title">Four habits we return to.</h2>
+        </header>
+        <ol class="steps">
+            <li class="reveal"><h3>Begin with a real need</h3><p>We look for problems people actually face, and listen before we build.</p></li>
+            <li class="reveal"><h3>Build independently</h3><p>Each company gets its own identity, so it can be understood on its own terms.</p></li>
+            <li class="reveal"><h3>Share what we learn</h3><p>Lessons in design, technology and operations travel across the group.</p></li>
+            <li class="reveal"><h3>Grow with patience</h3><p>We favour steady, durable progress over short-lived attention.</p></li>
+        </ol>
+    </div>
+</section>
+
+<section class="section" aria-label="Get in touch">
+    <div class="container split">
+        <div class="split__label"></div>
+        <div class="split__body reveal">
+            <h2 class="h-section">Want to build with us?</h2>
+            <p class="lead">Whether it is a partnership, a collaboration or a role, we are glad to talk.</p>
+            <a class="btn btn--primary" href="{% url 'contact' %}"><span>Get in touch</span>{% include 'includes/arrow.html' %}</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

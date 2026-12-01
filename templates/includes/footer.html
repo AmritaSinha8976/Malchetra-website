@@ -1,0 +1,53 @@
+<footer class="site-footer">
+    <div class="container">
+        <div class="site-footer__top">
+            <div class="site-footer__intro">
+                <a href="{% url 'home' %}" aria-label="Malchetra Group, home">{% include 'includes/wordmark.html' with variant='dark' %}</a>
+                <p>A group of independent businesses, built around ideas, technology and a long-term view.</p>
+            </div>
+
+            <div class="site-footer__cols">
+                <nav aria-label="Footer">
+                    <h2 class="eyebrow">Navigate</h2>
+                    <ul>
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'about' %}">About</a></li>
+                        <li><a href="{% url 'companies' %}">Our Companies</a></li>
+                        <li><a href="{% url 'contact' %}">Contact</a></li>
+                    </ul>
+                </nav>
+
+                <div>
+                    <h2 class="eyebrow">Companies</h2>
+                    <ul>
+                        {% for company in companies %}
+                            <li>
+                                {% if company.website_url %}
+                                    <a href="{{ company.website_url }}" target="_blank" rel="noopener">{{ company.name }}</a>
+                                {% else %}
+                                    <span class="muted">{{ company.name }}</span>
+                                {% endif %}
+                            </li>
+                        {% empty %}
+                            <li class="muted">Coming soon</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <div class="site-footer__contact">
+                    <h2 class="eyebrow">Contact</h2>
+                    <ul class="site-footer__contact-list">
+                        <li><span class="site-footer__contact-label">Email</span>{% if contact.email %}<a href="mailto:{{ contact.email }}">{{ contact.email }}</a>{% else %}<span class="placeholder">Email address to be added</span>{% endif %}</li>
+                        <li><span class="site-footer__contact-label">Phone</span>{% if contact.phone %}<a href="tel:{{ contact.phone|cut:' ' }}">{{ contact.phone }}</a>{% else %}<span class="placeholder">Phone number to be added</span>{% endif %}</li>
+                        <li><span class="site-footer__contact-label">Location</span>{% if contact.address %}{{ contact.address }}{% else %}<span class="placeholder">Office address to be added</span>{% endif %}</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="site-footer__bottom">
+            <p>&copy; {% now "Y" %} Malchetra Group<span class="site-footer__rights">. All rights reserved.</span></p>
+            <a href="#main" class="site-footer__top-link">Back to top</a>
+        </div>
+    </div>
+</footer>

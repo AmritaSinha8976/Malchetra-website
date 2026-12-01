@@ -1,0 +1,8 @@
+{% load static %}
+<span class="wordmark">
+    {% if variant == 'dark' %}
+        <img class="wordmark__logo wordmark__logo--dark" src="{% static 'images/logo/Malchetra-3.png' %}" alt="" decoding="async">
+    {% else %}
+        <img class="wordmark__logo" src="{% static 'images/logo/Malchetra-1.png' %}" alt="" decoding="async">
+    {% endif %}
+</span>

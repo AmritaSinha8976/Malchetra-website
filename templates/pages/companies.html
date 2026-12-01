@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Our Companies | Malchetra Group{% endblock %}
+{% block meta_description %}The independent businesses of Malchetra Group, including ApnaServo, DudeWebAgency and Jholzo.{% endblock %}
+{% block og_title %}Our Companies | Malchetra Group{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">Our companies</p>
+        <h1 class="h-display">Independent businesses. <span class="accent">One shared outlook.</span></h1>
+        <p class="lead">Each company under Malchetra Group has its own name, team and direction. Together they show how we like to build.</p>
+    </div>
+</section>
+
+<section class="section section--tight-top" aria-label="Companies">
+    <div class="container feature-list">
+        {% for company in companies %}
+            <article class="feature reveal" id="{{ company.slug }}" style="--accent: {{ company.accent_color }}; --on-accent: {{ company.on_accent }};">
+                <div class="feature__panel">
+                    {% include 'includes/company_logo.html' with logo_class='feature__logo' fallback_class='feature__wordmark' %}
+                    <span class="feature__industry">{{ company.industry }}</span>
+                </div>
+                <div class="feature__body">
+                    <p class="eyebrow">{{ company.industry }}</p>
+                    <h2 class="h-card">{{ company.name }}</h2>
+                    <p class="feature__summary">{{ company.short_description }}</p>
+                    {% for paragraph in company.detailed_paragraphs %}
+                        <p class="feature__detail">{{ paragraph }}</p>
+                    {% endfor %}
+                    {% if company.website_url %}
+                        <a class="btn btn--primary" href="{{ company.website_url }}" target="_blank" rel="noopener">
+                            <span>Explore {{ company.name }}</span>{% include 'includes/arrow_external.html' %}
+                            <span class="visually-hidden">(opens in a new tab)</span>
+                        </a>
+                    {% else %}
+                        <p class="placeholder">Website coming soon</p>
+                    {% endif %}
+                </div>
+            </article>
+        {% empty %}
+            <p class="empty-state">Our companies will appear here soon.</p>
+        {% endfor %}
+
+        {% if companies %}
+        <aside class="feature feature--next reveal" aria-label="Future ventures">
+            <div class="feature__panel feature__panel--next">
+                <span class="feature__wordmark">In the making</span>
+            </div>
+            <div class="feature__body">
+                <p class="eyebrow">Future ventures</p>
+                <h2 class="h-card">More to build.</h2>
+                <p class="feature__summary">Malchetra Group is built to grow. If you have an idea or want to build alongside us, we would like to hear it.</p>
+                <a class="btn btn--ghost" href="{% url 'contact' %}?type=partnership"><span>Start a conversation</span>{% include 'includes/arrow.html' %}</a>
+            </div>
+        </aside>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% load static %}
+{% if company.logo %}
+    <img class="{{ logo_class }}{% if company.slug == 'apnaservo' %} {{ logo_class }}--apnaservo{% endif %}" src="{{ company.logo.url }}" alt="{{ company.name }} logo" loading="{{ logo_loading|default:'lazy' }}" decoding="async">
+{% elif company.slug == 'apnaservo' %}
+    <img class="{{ logo_class }} {{ logo_class }}--apnaservo" src="{% static 'images/logo/apnaservo-logo.png' %}" alt="{{ company.name }} logo" loading="{{ logo_loading|default:'lazy' }}" decoding="async">
+{% elif company.slug == 'dudewebagency' %}
+    <img class="{{ logo_class }}" src="{% static 'images/logo/DWA-logo.png' %}" alt="{{ company.name }} logo" loading="{{ logo_loading|default:'lazy' }}" decoding="async">
+{% elif company.slug == 'jholzo' %}
+    <img class="{{ logo_class }}" src="{% static 'images/logo/jholzo-logo.png' %}" alt="{{ company.name }} logo" loading="{{ logo_loading|default:'lazy' }}" decoding="async">
+{% else %}
+    <span class="{{ fallback_class }}">{{ company.name }}</span>
+{% endif %}

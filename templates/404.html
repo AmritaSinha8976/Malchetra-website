@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Page not found | Malchetra Group{% endblock %}
+{% block content %}
+<section class="page-hero">
+    <div class="container">
+        <p class="eyebrow">404</p>
+        <h1 class="h-display">This page <span class="accent">wandered off.</span></h1>
+        <p class="lead">The page you were looking for does not exist or has moved.</p>
+        <p><a class="btn btn--primary" href="{% url 'home' %}"><span>Back to home</span>{% include 'includes/arrow.html' %}</a></p>
+    </div>
+</section>
+{% endblock %}

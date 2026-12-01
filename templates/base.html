@@ -1,0 +1,53 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Malchetra Group | Building independent businesses{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}Malchetra Group builds and grows independent businesses driven by ideas, technology and a long-term view. Home of ApnaServo, DudeWebAgency and Jholzo.{% endblock %}">
+    <meta name="theme-color" content="#F7F6F2">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    <meta property="og:site_name" content="Malchetra Group">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{% block og_title %}Malchetra Group{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}A group of independent businesses, built around ideas and possibilities.{% endblock %}">
+    <meta property="og:url" content="{{ canonical_url }}">
+    <meta property="og:image" content="{{ site_url }}{% static 'images/og-image.png' %}">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="icon" href="{% static 'images/logo/Malchetra-4.png' %}" type="image/png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@400;500;600;700&display=swap">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+    <link rel="stylesheet" href="{% static 'css/animations.css' %}">
+    <script>document.documentElement.classList.add('js');</script>
+
+    <script type="application/ld+json">{
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Malchetra Group",
+        "url": "{{ site_url }}/",
+        "subOrganization": [{% for company in companies %}{"@type": "Organization", "name": "{{ company.name|escapejs }}"{% if company.website_url %}, "url": "{{ company.website_url|escapejs }}"{% endif %}}{% if not forloop.last %}, {% endif %}{% endfor %}]
+    }</script>
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    {% if request.resolver_match.url_name == 'home' %}
+        <div class="site-loader" data-site-loader role="status" aria-label="Loading Malchetra Group">
+            <img src="{% static 'images/logo/Malchetra-1.png' %}" alt="" fetchpriority="high">
+        </div>
+    {% endif %}
+    <a class="skip-link" href="#main">Skip to content</a>
+    {% include 'includes/navbar.html' %}
+    <main id="main">
+        {% block content %}{% endblock %}
+    </main>
+    {% include 'includes/footer.html' %}
+    <script src="{% static 'js/main.js' %}" defer></script>
+</body>
+</html>
